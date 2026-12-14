@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5a2c1e">
+<title>Переход на международный рынок · гайд для ИИ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
+<style>/* Гайд: тёплая аура (утверждена 3.12.2026). Только Inter, без зелёного. Текст всегда на затемнённом стекле. */
+:root{
+  --ink:#FFF8EC; --soft:#E9D6C7; --muted:#C9B2A3; --cream:#FBF1C4;
+  --cocoa:#2a1b16; --iris:#8B80E8; --terra:#CF7A30; --berry:#D91C7B; --peach:#F6DDBA;
+  --line:rgba(255,230,210,.22);
+  --font:"Inter","Inter Display","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:68px;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);font-optical-sizing:auto;color:var(--ink);background:#3a2018;font-size:16.5px;line-height:1.6;min-height:100vh}
+
+/* фон */
+.scene{position:fixed;inset:0;overflow:hidden;z-index:-1;background:linear-gradient(180deg,#9C88AC 0%,#B98C8E 28%,#C9774E 60%,#7A3A22 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.85}
+.b1{left:-30vw;top:-20vh;width:90vw;height:60vh;background:radial-gradient(circle,#B9A3D6 0%,#8E7BB8 40%,rgba(142,123,184,0) 72%)}
+.b2{right:-35vw;top:20vh;width:85vw;height:70vh;background:radial-gradient(circle,#F2B58A 0%,#C85A30 45%,rgba(200,90,48,0) 74%)}
+.b3{left:-30vw;top:55vh;width:80vw;height:60vh;background:radial-gradient(circle,#E58A6A 0%,#8A3A2A 45%,rgba(138,58,42,0) 74%)}
+.b4{right:-20vw;bottom:-25vh;width:90vw;height:60vh;background:radial-gradient(circle,#FFC27A 0%,#E2702E 45%,rgba(226,112,46,0) 75%)}
+.grain{position:absolute;inset:0;opacity:.35;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px 40px}
+
+/* медное стекло */
+.card{position:relative;border-radius:28px;padding:26px 20px 24px;margin-top:14px;
+  background:linear-gradient(165deg,rgba(150,96,80,.55) 0%,rgba(74,38,28,.74) 14%,rgba(40,22,16,.84) 100%);
+  border:1px solid rgba(255,230,210,.32);backdrop-filter:blur(26px) saturate(1.2);-webkit-backdrop-filter:blur(26px) saturate(1.2);
+  box-shadow:0 24px 60px rgba(40,15,5,.38),inset 0 1px 0 rgba(255,240,225,.4)}
+
+/* шапка */
+.hero{padding-top:20px;margin-top:4px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font-size:13px;letter-spacing:.02em;color:var(--soft)}
+.pill{display:inline-flex;align-items:center;padding:6px 13px;border-radius:999px;font-size:13px;font-weight:600}
+.pill.white{background:#fff;color:var(--cocoa)}
+.meta{margin-top:26px;font-size:13.5px;color:var(--soft)}
+h1{margin-top:8px;font-weight:800;letter-spacing:-.04em;line-height:1.02;color:var(--cream);font-size:clamp(30px,8.4vw,60px);text-shadow:0 2px 24px rgba(40,15,5,.35)}
+.lead{margin-top:16px;font-size:18px;line-height:1.45;font-weight:500;letter-spacing:-.01em;color:#FFF1E2}
+.map{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.mapi{display:flex;gap:9px;align-items:center;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.25;padding:6px 0}
+.mapi .n,.ways .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--cream);color:var(--cocoa);display:grid;place-items:center;font-size:12px;font-weight:700}
+
+/* навигация */
+.nav{position:sticky;top:0;z-index:5;margin:14px -12px 0;padding:8px 12px;background:rgba(40,22,16,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.navin{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.navin::-webkit-scrollbar{display:none}
+.nav a{flex:none;padding:8px 14px;border-radius:999px;font-size:14px;color:var(--ink);text-decoration:none;background:rgba(255,236,220,.10);border:1px solid rgba(255,236,220,.16);min-width:38px;text-align:center}
+.nav a.on{background:var(--cream);color:var(--cocoa);font-weight:700;border-color:var(--cream)}
+
+/* заголовки разделов */
+.kicker{display:inline-block;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.02em;background:rgba(255,236,220,.14);border:1px solid rgba(255,236,220,.24);color:var(--peach)}
+h2{margin-top:12px;font-size:clamp(26px,7.4vw,36px);line-height:1.1;font-weight:800;letter-spacing:-.035em;color:var(--cream)}
+h3{display:flex;gap:10px;align-items:baseline;margin:30px 0 10px;font-size:19.5px;line-height:1.3;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+h3 .num{flex:none;font-size:13px;font-weight:700;color:var(--cocoa);background:var(--peach);border-radius:8px;padding:2px 7px;transform:translateY(-2px)}
+p{margin:10px 0}
+b{font-weight:650;color:#fff}
+.why{margin-top:14px;font-size:17px;line-height:1.55;color:#FFF1E2}
+.lead2{margin-top:12px;font-size:17px}
+.card ul:not(.checks),.card ol:not(.ways){margin:10px 0 10px 22px}
+.card li{margin:5px 0}
+
+/* способы пройти */
+.ways{list-style:none;margin:14px 0 0}
+.ways li{display:flex;gap:12px;margin:12px 0;font-size:16px;line-height:1.5}
+.ways .n{margin-top:1px}
+
+/* кнопки */
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;cursor:pointer;font:inherit;font-size:16px;font-weight:700;border-radius:999px;padding:14px 22px;min-height:50px}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn.primary{background:var(--cream);color:var(--cocoa);box-shadow:0 10px 26px rgba(40,15,5,.35);flex:1 1 220px}
+.btn.ghost{background:rgba(255,236,220,.12);color:var(--ink);border:1px solid rgba(255,236,220,.3);flex:1 1 160px}
+.btn:active{transform:scale(.98)}
+
+/* чек-лист перед стартом */
+.checks{list-style:none;margin-top:8px}
+.checks li{display:flex;gap:11px;margin:12px 0;line-height:1.5}
+.ck svg,.bicon svg,.cicon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ck{flex:none;color:var(--peach);margin-top:1px}
+
+/* команды */
+.dock{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding:6px;border-radius:24px;background:rgba(30,16,12,.55);border:1px solid var(--line)}
+.dock span{padding:8px 14px;border-radius:999px;font-size:14.5px;background:rgba(255,236,220,.08)}
+.dock span:first-child{background:var(--cream);color:var(--cocoa);font-weight:700}
+
+/* промпт */
+.prompt{position:relative;margin:12px 0 14px;border-radius:18px;background:rgba(24,13,10,.82);border:1px solid rgba(255,230,210,.18);overflow:hidden}
+.pbar{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 16px;border-bottom:1px solid rgba(255,230,210,.12);font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.copy{display:inline-flex;align-items:center;gap:7px;border:0;cursor:pointer;font:inherit;font-size:14px;font-weight:700;letter-spacing:0;text-transform:none;background:var(--cream);color:var(--cocoa);border-radius:999px;padding:8px 14px;min-height:38px}
+.copy svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.copy.done{background:var(--peach)}
+.prompt pre{margin:0;padding:14px 16px 16px;font-family:var(--font);font-size:15px;line-height:1.55;white-space:pre-wrap;word-wrap:break-word;color:#FBEFE4}
+.prompt.long pre{max-height:15.5em;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+.prompt.long.open pre{max-height:none;-webkit-mask-image:none;mask-image:none}
+.more{display:block;width:100%;border:0;border-top:1px solid rgba(255,230,210,.12);background:rgba(255,236,220,.06);color:var(--cream);font:inherit;font-size:14.5px;font-weight:600;padding:12px;cursor:pointer}
+
+/* врезки */
+.callout{display:flex;gap:12px;margin:14px 0;padding:14px 16px;border-radius:18px;background:rgba(255,236,220,.08);border:1px solid rgba(255,236,220,.16)}
+.cicon{flex:none;margin-top:2px}
+.callout.tip .cicon{color:#B9B2F4}
+.callout.tip{border-left:3px solid var(--iris)}
+.callout.warn .cicon{color:#F3A06A}
+.callout.warn{border-left:3px solid var(--terra)}
+.callout.note .cicon{color:var(--peach)}
+.callout.note{border-left:3px solid var(--peach)}
+.clabel{display:block;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.callout p{margin:2px 0 0;font-size:15.5px;line-height:1.5}
+.callout .chead{font-weight:700;color:#fff;margin-top:1px}
+.callout .chead:only-child,.callout p:empty{display:none}
+
+/* блоки: сделайте сами, хороший результат, запуск */
+.box{display:flex;gap:12px;margin:14px 0;padding:14px 16px;border-radius:18px}
+.bicon{flex:none;margin-top:1px}
+.blabel{display:block;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.box p{margin:2px 0 0;font-size:15.5px;line-height:1.5}
+.box.hands{background:rgba(185,163,214,.16);border:1px solid rgba(185,163,214,.35)}
+.box.hands .bicon,.box.hands .blabel{color:#D6CCF2}
+.box.result{margin-top:22px;background:rgba(251,241,196,.10);border:1px solid rgba(251,241,196,.45)}
+.box.result .bicon,.box.result .blabel{color:var(--cream)}
+.box.run{background:rgba(246,221,186,.10);border:1px dashed rgba(246,221,186,.45)}
+.box.run .bicon,.box.run .blabel{color:var(--peach)}
+
+.finale{margin-top:22px;font-size:20px;line-height:1.4;font-weight:700;letter-spacing:-.02em;color:var(--cream)}
+.foot{display:flex;justify-content:space-between;gap:10px;margin-top:20px;padding:0 6px;font-size:13px;color:var(--soft)}
+
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;transition:.25s;background:var(--cream);color:var(--cocoa);font-weight:700;padding:12px 20px;border-radius:999px;box-shadow:0 12px 30px rgba(30,10,5,.4);z-index:10;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:700px){
+  .wrap{padding:28px 20px 60px}
+  .card{padding:36px 40px 34px;border-radius:34px}
+  .nav{margin:16px 0 0;border-radius:999px;border:1px solid var(--line);top:10px}
+  .map{grid-template-columns:1fr 1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="grain"></div>
+</div>
+
+<main class="wrap">
+<header class="hero card">
+  <div class="topbar"><span class="brand">Рабочие будни Тины</span><span class="pill white">10 шагов</span></div>
+  <p class="meta">Гайд для ИИ и для вас · подходит для любого ИИ</p>
+  <h1>Переход<br>на международный<br>рынок</h1>
+  <p class="lead">Гайд к видео. Отправьте его ИИ, и он проведёт вас по всем 10 шагам: от анализа вакансий до откликов и нетворкинга.</p>
+  <div class="cta"><button class="btn primary" data-copy="guide"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать гайд</span></button></div>
+  <div class="map"><a class="mapi" href="#s1"><span class=n>1</span>Поиск себя</a><a class="mapi" href="#s2"><span class=n>2</span>Сравнение и оценка</a><a class="mapi" href="#s3"><span class=n>3</span>Английский</a><a class="mapi" href="#s4"><span class=n>4</span>Укрепление английского</a><a class="mapi" href="#s5"><span class=n>5</span>Резюме</a><a class="mapi" href="#s6"><span class=n>6</span>LinkedIn</a><a class="mapi" href="#s7"><span class=n>7</span>Сопроводительное письмо</a><a class="mapi" href="#s8"><span class=n>8</span>Вакансии, на которые нужно откликаться</a><a class="mapi" href="#s9"><span class=n>9</span>Собеседования</a><a class="mapi" href="#s10"><span class=n>10</span>Нетворкинг</a></div>
+</header>
+
+<nav class="nav" aria-label="Шаги"><div class="navin"><a href="#how" data-sec="how">Как пройти</a><a href="#start" data-sec="start">Старт</a><a href="#s1" data-sec="s1">1</a><a href="#s2" data-sec="s2">2</a><a href="#s3" data-sec="s3">3</a><a href="#s4" data-sec="s4">4</a><a href="#s5" data-sec="s5">5</a><a href="#s6" data-sec="s6">6</a><a href="#s7" data-sec="s7">7</a><a href="#s8" data-sec="s8">8</a><a href="#s9" data-sec="s9">9</a><a href="#s10" data-sec="s10">10</a><a href="#final" data-sec="final">Финал</a></div></nav>
+
+<section class="card" id="how"><h2>Как пройти гайд</h2>
+<p class="lead2">Этот гайд — конспект всех шагов из видео. Его можно пройти двумя способами.</p>
+<ol class="ways"><li><span class=n>1</span><span><b>С ИИ, целиком.</b> Нажмите «Скопировать гайд», вставьте текст в ChatGPT, Claude или другой ИИ и отправьте. ИИ начнёт со знакомства и дальше поведёт вас сам.</span></li><li><span class=n>2</span><span><b>Вручную, по шагам.</b> Листайте ниже и копируйте промпты по одному. У каждого шага есть подсказка, что сделать руками и какой результат считать хорошим.</span></li></ol>
+<div class="cta"><button class="btn primary" data-copy="guide"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать гайд</span></button><button class="btn ghost" id="dl"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Скачать файлом</span></button></div>
+<aside class="callout tip"><span class="cicon"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span><div><span class="clabel">Совет</span><p class="chead">Создайте отдельный проект или папку.</p><p>Так ИИ будет помнить файлы прошлых шагов: автобиография и таблица вакансий понадобятся почти везде.</p></div></aside>
+<h3>Для кого</h3>
+<p>Для тех, кто работает в IT, digital и, думаю, в других сферах тоже. Вы работаете или работали в России, а теперь ищете работу в международных компаниях или только задумываетесь об этом.</p>
+<p>Это мой опыт, а не единственно верный путь. Берите то, что полезно именно вам.</p>
+<h3>Перед стартом проверьте</h3>
+<ul class="checks"><li><span class=ck><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg></span><span><b>ИИ.</b> Подойдёт любой. Поиск в интернете и графики есть не во всех тарифах. Если их нет, ИИ подскажет, как обойтись без них.</span></li><li><span class=ck><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg></span><span><b>Диктофон в телефоне.</b> Автобиографию удобнее надиктовать, а консультацию по английскому нужно записать.</span></li><li><span class=ck><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg></span><span><b>Профиль LinkedIn.</b> Можно пустой, заполним на шаге 6.</span></li><li><span class=ck><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg></span><span><b>Время.</b> Шаги 1–2 лучше пройти за один-два вечера. Шаг 4 идёт параллельно со всеми остальными.</span></li></ul>
+<h3>Команды, которые можно писать ИИ в любой момент</h3>
+<div class="dock"><span>где мы?</span><span>не понимаю</span><span>пропустить</span><span>пауза</span></div>
+</section><section class="card" id="start"><span class="kicker">Старт</span><h2>Промпт-проводник</h2>
+<p class="why">Этот промпт стоит в самом начале скопированного гайда. Если проходите вручную, отправьте его первым, а потом присылайте шаги.</p>
+<div class="prompt long" id="p1"><div class="pbar"><span>Промпт</span><button class="copy" data-copy="p1"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Ты мой карьерный помощник. Я хочу перейти на международный рынок труда. Ниже гайд из 10 шагов. Проведи меня по нему.
+
+Как работаем:
+1. Идём строго по шагам, по одному. В начале шага в двух-трёх предложениях объясни, что мы делаем и зачем.
+2. Если для шага мне нужно что-то сделать самому (найти вакансии, записать консультацию), скажи об этом и подожди меня.
+3. В конце шага покажи результат, спроси, всё ли устраивает, и только потом переходи дальше.
+4. Ничего не придумывай про мой опыт, цифры и компании. Если данных не хватает, спроси меня.
+5. Общаемся по-русски. Резюме, LinkedIn, письма и ответы на собеседовании пишем на английском.
+6. Если ты умеешь работать с файлами, сохраняй результат каждого шага в папку «Международный рынок» под номером шага. Если не умеешь, выдавай результат одним сообщением с названием файла, чтобы я его сохранил(а).
+7. Если я вернусь позже, спроси, на каком шаге мы остановились, и попроси прислать файлы прошлых шагов.
+8. Команды, которые я могу написать в любой момент: «где мы?» — напомни шаг и что осталось; «не понимаю» — объясни проще и с примером; «пропустить» — переходим к следующему шагу; «пауза» — подведи итог, чтобы я мог(ла) вернуться позже.
+
+Начни со знакомства: спроси, кем я работаю, в каких странах хочу искать работу и есть ли у меня уже резюме или LinkedIn. Задавай по одному вопросу.</pre><button class="more">Показать целиком</button></div>
+</section><section class="card" id="s1"><span class="kicker">Шаг 1 из 10</span><h2>Поиск себя</h2>
+<p class="why">Звучит экзистенциально, но задача простая. Привычные специальности на международном рынке часто называются иначе, а после изменений в IT роли смешались. Ещё в каждой стране поиск работы устроен по-своему. На этом шаге выясняем, как называется ваша специальность и что требуется от таких специалистов.</p>
+<h3><span class="num">1.1</span>Как называется моя специальность</h3>
+<div class="prompt" id="p2"><div class="pbar"><span>Промпт</span><button class="copy" data-copy="p2"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Помоги понять, как называется моя специальность на международном рынке.
+
+Что я делаю на работе: [2–5 предложений своими словами]
+Страны, где ищу работу: [страны]
+
+Дай:
+1. 3–5 названий должности, под которыми такие вакансии публикуют в этих странах. Для каждого одной строкой: чем отличается от остальных.
+2. Какое название подходит мне больше всего и почему.
+3. Поисковые запросы для LinkedIn и других площадок: название + 2–3 синонима.
+4. Какие площадки для поиска работы популярны в моих странах.</pre></div>
+<h3><span class="num">1.2</span>Разбор вакансий в таблицу</h3>
+<div class="box hands"><span class="bicon"><svg viewBox="0 0 24 24"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11V5a1.5 1.5 0 0 1 3 0v6M14 11V6.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 7-6 7-2.5 0-4-1.2-5.5-3.5L4 15a1.5 1.5 0 0 1 2.4-1.8L8 15"/></svg></span><div><span class="blabel">Сделайте сами</span><p>Откройте LinkedIn или другую площадку, выберите страну и вакансии за последнюю неделю, максимум за две. Скопируйте тексты вакансий.</p></div></div>
+<div class="prompt long" id="p3"><div class="pbar"><span>Промпт</span><button class="copy" data-copy="p3"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Сейчас я буду присылать тексты вакансий по одной или пачкой. Перед каждой укажу страну.
+
+Для каждой вакансии добавь строку в таблицу:
+страна | компания | чем занимается компания | размер компании (если указан) | название должности | уровень | обязательные требования | желательные требования | инструменты и технологии | требования к английскому и другим языкам | формат работы (офис, гибрид, удалёнка) | релокация или виза | зарплата (если указана)
+
+Правила:
+- Записывай только то, что есть в тексте. Если чего-то нет, ставь «—».
+- Про компанию можешь дописать из открытых данных, но пометь это «(по открытым данным)».
+- После каждой пачки пиши, сколько вакансий в таблице и по каким странам.
+- Когда я напишу «готово», покажи всю таблицу и сохрани её как «01_вакансии».</pre><button class="more">Показать целиком</button></div>
+<aside class="callout tip"><span class="cicon"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span><div><span class="clabel">Совет</span><p class="chead">Привыкайте к LinkedIn сразу.</p><p>Можно взять любую площадку, но на международном рынке LinkedIn понадобится всё равно.</p></div></aside>
+<aside class="callout tip"><span class="cicon"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span><div><span class="clabel">Совет</span><p class="chead">Выборка должна быть широкой.</p><p>Чем больше вакансий и стран, тем точнее портрет кандидата в конце шага.</p></div></aside>
+<h3><span class="num">1.3</span>Расширить выборку</h3>
+<div class="prompt" id="p4"><div class="pbar"><span>Промпт</span><button class="copy" data-copy="p4"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Расширь выборку для таблицы «01_вакансии».
+
+1. Найди ещё вакансии по моей специальности [название] в [страны] за последние 2 недели: на других площадках и на сайтах компаний в этих странах.
+2. Добавь их в таблицу в том же формате, к каждой поставь ссылку.
+3. Если ты не можешь искать в интернете, скажи об этом и дай мне список: какие площадки и какие компании в этих странах проверить, с поисковыми запросами. Я пришлю тексты сам(а).
+4. В конце скажи, достаточно ли вакансий для выводов по каждой стране, и если нет, сколько ещё нужно.</pre></div>
+<h3><span class="num">1.4</span>Отчёт-дашборд</h3>
+<div class="prompt long" id="p5"><div class="pbar"><span>Промпт</span><button class="copy" data-copy="p5"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>По таблице «01_вакансии» сделай отчёт-дашборд, чтобы я понимал(а), каким должен быть подходящий кандидат на мою роль.
+
+В отчёте:
+1. Самые частые требования: топ-15 с долей вакансий, где они встречаются.
+2. Самые частые инструменты и технологии: топ-15 с долей.
+3. Что требуют почти везде, а что встречается редко.
+4. Чем отличаются страны: требования, английский, формат работы, зарплаты (если есть).
+5. Какие компании нанимают чаще всего и в каких сферах.
+6. Портрет подходящего кандидата в 5–7 пунктах.
+
+Если умеешь делать графики или HTML-страницы, сделай наглядную страницу с диаграммами и сохрани как «01_дашборд». Если нет, сделай таблицы и короткие выводы текстом.</pre><button class="more">Показать целиком</button></div>
+<div class="box result"><span class="bicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg></span><div><span class="blabel">Хороший результат</span><p>По отчёту понятно, что вы должны уметь, чтобы подходить на роль. В таблице нет пустых строк, и по каждой стране достаточно вакансий для выводов.</p></div></div>
+</section><section class="card" id="s2"><span class="kicker">Шаг 2 из 10</span><h2>Сравнение и оценка</h2>
+<p class="why">Собираем весь опыт в один файл, автобиографию. Она понадобится почти на каждом шаге дальше: резюме, LinkedIn, письма, собеседования. Особое внимание цифрам и инструментам: в резюме только ими можно доказать, что опыт настоящий.</p>
+<h3><span class="num">2.1</span>Короткое интервью</h3>
+<p>Около 15 минут, вопросы разных типов. Отвечать можно голосом.</p>
+<div class="prompt long" id="p6"><div class="pbar"><span>Промпт</span><button class="copy" data-copy="p6"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Проведи со мной короткое профессиональное интервью, чтобы собрать мою автобиографию. Займёт около 15 минут, поэтому не растягивай.
+
+Правила:
+- Один вопрос за раз.
+- Чередуй типы вопросов, чтобы было легко:
+  • выбор из вариантов (я отвечаю буквой или цифрой);
+  • короткий ответ одним словом или числом;
+  • «расскажи историю» (я надиктую голосом);
+  • уточнение цифрами: если я рассказал(а) о результате, предложи 3–4 варианта, чем его измерить (деньги, время, люди, объём, сложность), и спроси, что из этого я знаю хотя бы примерно.
+- Варианты для выбора бери из таблицы «01_вакансии», если она есть.
+- Не больше 4 вопросов на блок.
+
+Блоки:
+1. Компании: где работал(а), чем занимается компания, сколько клиентов, сотрудников, проектов или модулей, оборот (если важно для моей роли).
+2. Функции: что делал(а) каждый день и какие были необычные задачи.
+3. Инструменты: чем пользовался(-ась) и для каких задач.
+4. Достижения: ситуации, которыми я горжусь и которые выделяют меня как специалиста.
+
+После каждого блока одной строкой скажи, что записал, и спроси, всё ли верно.
+В конце собери автобиографию по шаблону ниже и сохрани как «02_автобиография». Пиши только то, что я сказал(а). Где цифры нет, ставь [уточнить].
+
+Шаблон:
+## Компании (для каждой: название, сфера, масштаб, мои даты, моя роль)
+## Функции (базовые и необычные)
+## Инструменты (инструмент → для каких задач)
+## Достижения (для каждого: ситуация, что сделал(а), чем, результат в цифрах)</pre><button class="more">Показать целиком</button></div>
+<aside class="callout tip"><span class="cicon"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span><div><span class="clabel">Совет</span><p class="chead">Удобнее голосом.</p><p>Можно надиктовать опыт в заметки телефона или включить голосовой режим в ChatGPT или Claude.</p></div></aside>
+<aside class="callout note"><span class="cicon"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></span><div><p class="chead">Если есть свои заметки.</p><p>Отправьте их этим промптом вместо интервью.</p></div></aside>
+<div class="prompt" id="p7"><div class="pbar"><span>Промпт</span><button class="copy" data-copy="p7"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Вот мои заметки о моём опыте: [текст или расшифровка]
+Разложи их по шаблону автобиографии: компании, функции, инструменты, достижения. Ничего не добавляй от себя. Потом задай мне не больше 10 коротких вопросов, чтобы добавить недостающие цифры и инструменты.</pre></div>
+<h3><span class="num">2.2</span>Доказательства для каждого достижения</h3>
+<div class="prompt" id="p8"><div class="pbar"><span>Промпт</span><button class="copy" data-copy="p8"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Пройдись по разделу «Достижения» в «02_автобиография».
+Для каждого достижения предложи 3–4 варианта, какими цифрами или фактами его можно подтвердить: сколько денег, сколько времени, сколько человек, какой объём, в чём была сложность.
+Спрашивай меня по одному достижению. Мои ответы сразу вписывай в файл. Где я не знаю точно, вписывай примерную оценку с пометкой «≈».</pre></div>
+<aside class="callout tip"><span class="cicon"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span><div><span class="clabel">Совет</span><p class="chead">Не ленитесь на этом шаге.</p><p>Из автобиографии потом соберутся резюме, LinkedIn, письма и ответы на собеседованиях.</p></div></aside>
+<h3><span class="num">2.3</span>Сравнение с рынком</h3>
+<div class="prompt" id="p9"><div class="pbar"><span>Промпт</span><button class="copy" data-copy="p9"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Сравни мою автобиографию «02_автобиография» с отчётом «01_дашборд».
+
+1. Совпадение с портретом кандидата в процентах, отдельно по каждой стране.
+2. Что у меня уже есть: требования, которые я закрываю, и чем это подтверждается в автобиографии.
+3. Чего не хватает: каждый пробел с пометкой «быстро закрыть (до месяца)» или «долго».
+4. Мои сильные стороны, которые редко встречаются у других кандидатов.
+5. Какая должность и какие страны подходят мне больше всего сейчас.
+
+Сохрани как «02_сравнение».</pre></div>
+<div class="box result"><span class="bicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg></span><div><span class="blabel">Хороший результат</span><p>У каждого достижения есть цифра или пометка «≈». По сравнению видно, что закрывать в первую очередь.</p></div></div>
+</section><section class="card" id="s3"><span class="kicker">Шаг 3 из 10</span><h2>Английский</h2>
+<p class="why">Узнать, какие шансы у вас есть сейчас и что нужно подтянуть именно для собеседований и работы. Есть два варианта.</p>
+<h3><span class="num">3.1</span>Вариант 1. Разбор консультации</h3>
+<div class="box hands"><span class="bicon"><svg viewBox="0 0 24 24"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11V5a1.5 1.5 0 0 1 3 0v6M14 11V6.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 7-6 7-2.5 0-4-1.2-5.5-3.5L4 15a1.5 1.5 0 0 1 2.4-1.8L8 15"/></svg></span><div><span class="blabel">Сделайте сами</span><p>Сходите на бесплатную консультацию к специалисту, в агентство или к репетитору, которые оценивают уровень английского под собеседования и работу. Запишите всю консультацию на диктофон и расшифруйте запись любым сервисом.</p></div></div>
+<aside class="callout warn"><span class="cicon"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></svg></span><div><span class="clabel">Важно</span><p class="chead">Запишите всю консультацию.</p><p>Без записи ИИ нечего будет анализировать.</p></div></aside>
+<aside class="callout warn"><span class="cicon"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></svg></span><div><span class="clabel">Важно</span><p class="chead">Не попадитесь на крючок.</p><p>Цель консультации — бесплатно узнать свои шансы и что наверстать. Покупать курс сразу не обязательно.</p></div></aside>
+<div class="prompt long" id="p10"><div class="pbar"><span>Промпт</span><button class="copy" data-copy="p10"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Вот расшифровка моей консультации по английскому для собеседований и работы: [текст]
+
+Проанализируй:
+1. Мой уровень по CEFR (A2–C2) отдельно: беглость, грамматика, словарь, произношение (если о нём есть данные), понимание вопросов.
+2. Мои повторяющиеся ошибки: ошибка → как правильно → пример.
+3. Каких слов мне не хватало в профессиональных темах.
+4. Какие шансы на собеседовании на роль [должность] в [страна] с таким уровнем.
+5. Зоны роста: 3–5 пунктов по приоритету.
+6. Отдели советы по делу от продажи курсов: что из рекомендаций консультанта реально нужно, а что можно сделать самостоятельно и бесплатно.
+
+Сохрани как «03_английский_оценка».</pre><button class="more">Показать целиком</button></div>
+<h3><span class="num">3.2</span>Вариант 2. Мок-интервью</h3>
+<div class="prompt long" id="p11"><div class="pbar"><span>Промпт</span><button class="copy" data-copy="p11"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Проведи со мной мок-интервью на английском на роль [должность] в [страна]. Вопросы бери из требований в «01_вакансии» и из моего опыта в «02_автобиография».
+
+Правила:
+- 8 вопросов: 2 о себе и мотивации, 3 о моём опыте и кейсах, 3 по навыкам и инструментам из вакансий.
+- Один вопрос за раз. Я отвечаю голосом или текстом.
+- Во время интервью ничего не оценивай и не исправляй, веди себя как интервьюер.
+
+После последнего вопроса дай разбор на русском:
+1. Уровень по CEFR и шансы пройти такое интервью.
+2. Лучший и самый слабый ответ, почему.
+3. Мои ошибки: ошибка → как правильно.
+4. Зоны роста: 3–5 пунктов по приоритету.
+
+Сохрани как «03_английский_оценка».</pre><button class="more">Показать целиком</button></div>
+<div class="box result"><span class="bicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg></span><div><span class="blabel">Хороший результат</span><p>У вас есть список конкретных ошибок и зон роста, а не общее «нужно подтянуть язык».</p></div></div>
+</section><section class="card" id="s4"><span class="kicker">Шаг 4 из 10</span><h2>Укрепление английского</h2>
+<p class="why">Это долгий шаг, поэтому начинаем его сейчас, и дальше он идёт параллельно со всеми остальными. Важно сделать две вещи: понять, чего не хватает, и тренировать собеседование постоянно.</p>
+<h3><span class="num">4.1</span>Чего не хватает и чем закрыть</h3>
+<div class="prompt long" id="p12"><div class="pbar"><span>Промпт</span><button class="copy" data-copy="p12"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>По «03_английский_оценка» и «01_вакансии» определи, чего мне не хватает в английском:
+- профессиональной терминологии;
+- знаний по специальности на английском;
+- деловой переписки и общения;
+- или всё есть, и нужна практика речи.
+
+Для каждого пункта:
+1. Что именно подтянуть (конкретные темы).
+2. Чем закрыть бесплатно: какие курсы по моей специальности на английском, YouTube-каналы, книги в оригинале. Называй только то, в чём уверен, и пометь, что ссылки нужно проверить.
+3. Сколько времени в неделю на это закладывать.
+
+Отдельно собери глоссарий: 50 терминов из вакансий в «01_вакансии», которые мне нужно уверенно знать. Формат: термин | перевод | пример фразы из рабочего контекста.
+
+Сохрани как «04_план_английского» и «04_глоссарий».</pre><button class="more">Показать целиком</button></div>
+<aside class="callout tip"><span class="cicon"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span><div><span class="clabel">Совет</span><p class="chead">Учите язык через свою специальность.</p><p>Курс по своей теме на английском даёт много нужных слов сразу.</p></div></aside>
+<h3><span class="num">4.2</span>Пул вопросов и ответы по STAR</h3>
+<div class="prompt" id="p13"><div class="pbar"><span>Промпт</span><button class="copy" data-copy="p13"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Составь пул вопросов для собеседования на роль [должность] и помоги написать ответы по STAR.
+
+1. Вопросы: 10 о себе и мотивации, 10 поведенческих (конфликт, ошибка, сроки, сложный стейкхолдер, лидерство и т.п.), 10 по моей специальности. Учитывай «01_вакансии».
+2. Для каждого вопроса подбери подходящий случай из «02_автобиография».
+3. Напиши план ответа по STAR на английском: Situation, Task, Action, Result (с цифрой). План, а не текст для заучивания: 4 коротких пункта, которые легко вспомнить.
+4. Если для вопроса в автобиографии нет подходящего случая, спроси меня.
+
+Сохрани как «04_вопросы_STAR».</pre></div>
+<h3><span class="num">4.3</span>Скилл «Тренер собеседований»</h3>
+<p>Ежедневная тренировка в формате карточек: ИИ задаёт вопрос, вы отвечаете голосом, он ставит оценку, предлагает улучшения и проверяет английский.</p>
+<div class="prompt long" id="p14"><div class="pbar"><span>Промпт</span><button class="copy" data-copy="p14"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Сохрани для меня постоянную инструкцию «Тренер собеседований», чтобы я запускал(а) её фразой «тренировка».
+Если ты Claude Code или другой ИИ с доступом к файлам, создай скилл. Если ты чат, оформи текст ниже как инструкцию для проекта и подскажи, куда её вставить.
+
+Текст инструкции:
+---
+Тренер собеседований
+Когда я пишу «тренировка»:
+1. Возьми 5 вопросов из «04_вопросы_STAR». Сначала те, где у меня были низкие оценки или которые давно не повторялись.
+2. Задавай по одному на английском, как интервьюер. Я отвечаю голосом.
+3. После каждого ответа:
+   • оценка от 1 до 10 за содержание (есть ли S, T, A, R и цифра в результате);
+   • оценка от 1 до 10 за английский;
+   • 1–2 ошибки в языке: как было → как правильно;
+   • улучшенная версия ответа в 3–4 предложениях;
+   • сравнение с моей прошлой оценкой по этому вопросу.
+4. В конце тренировки: средняя оценка, лучший и слабый вопрос, что повторить завтра.
+5. Записывай оценки в «04_журнал_тренировок»: дата | вопрос | содержание | английский.
+Говори коротко. Объяснения на русском, сам ответ и вопросы на английском.
+---</pre><button class="more">Показать целиком</button></div>
+<div class="box run"><span class="bicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg></span><div><span class="blabel">Запуск</span><p>Напишите «тренировка». В голосовом режиме ИИ задаёт вопросы вслух.</p></div></div>
+<aside class="callout tip"><span class="cicon"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span><div><span class="clabel">Совет</span><p class="chead">Сделайте это ежедневной рутиной.</p><p>Английский должен стать частью жизни и подготовки: на международном рынке профессионализм слышно по тому, как вы говорите и объясняете. Всё решается практикой.</p></div></aside>
+<aside class="callout tip"><span class="cicon"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span><div><span class="clabel">Совет</span><p class="chead">Добавляйте «пока что».</p><p>Как говорит Андрей Дороничев, всегда добавляйте «пока что»: пока что не можете, а потом точно сможете.</p></div></aside>
+<div class="box result"><span class="bicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg></span><div><span class="blabel">Хороший результат</span><p>Оценки в журнале растут, а слабые вопросы повторяются чаще сильных.</p></div></div>
+</section><section class="card" id="s5"><span class="kicker">Шаг 5 из 10</span><h2>Резюме</h2>
+<p class="why">Собираем международное резюме и учимся быстро адаптировать его под вакансию.</p>
+<h3><span class="num">5.1</span>Базовое резюме</h3>
+<div class="prompt long" id="p15"><div class="pbar"><span>Промпт</span><button class="copy" data-copy="p15"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Составь моё резюме на английском на роль [должность] по «02_автобиография» и «01_дашборд».
+
+Правила:
+1. 1 страница. 1,5–2 только если весь опыт на них релевантен и кейсы правда сильные.
+2. Международная структура: без фото, возраста, семейного положения и адреса (только город и страна), обычный шрифт, без таблиц, колонок, иконок и разделителей.
+3. Блоки: Contact, Summary, Experience, Skills, Education, Languages.
+4. Каждый пункт в опыте по формуле XYZ: «Accomplished [результат], as measured by [цифра], by doing [действие] using [инструмент]». В каждом пункте есть действие, инструмент, результат и польза для бизнеса.
+5. Ключевые слова берём из самых частых требований в «01_дашборд», но только те, что подтверждаются моим опытом.
+6. Ничего не придумывай. Где не хватает цифры, ставь [уточнить].
+
+Покажи резюме, потом список того, что нужно уточнить. Сохрани как «05_резюме_база».</pre><button class="more">Показать целиком</button></div>
+<aside class="callout warn"><span class="cicon"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></svg></span><div><span class="clabel">Важно</span><p class="chead">Что контролировать.</p><p>Одна страница. Без фото, возраста и лишних разделителей. Каждый кейс по XYZ: действие, инструмент, результат и польза для бизнеса.</p></div></aside>
+<h3><span class="num">5.2</span>Проверка ATS</h3>
+<div class="prompt" id="p16"><div class="pbar"><span>Промпт</span><button class="copy" data-copy="p16"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Проверь «05_резюме_база», как это сделал бы ATS-фильтр, на вакансию ниже.
+
+Вакансия: [текст вакансии]
+
+1. Процент совпадения по ключевым словам.
+2. Ключевые слова из вакансии, которых нет в резюме, но которые подтверждаются «02_автобиография».
+3. Что может помешать ATS прочитать файл: таблицы, колонки, нестандартные заголовки, картинки.
+4. Пункты без цифр или без результата.
+5. Исправленная версия проблемных пунктов.</pre></div>
+<h3><span class="num">5.3</span>Адаптация под вакансию</h3>
+<p>Многие советуют менять только Summary. Я предпочитаю подбирать под вакансию кейсы из своего опыта, и этот промпт работает так же.</p>
+<div class="prompt long" id="p17"><div class="pbar"><span>Промпт</span><button class="copy" data-copy="p17"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Адаптируй моё резюме под вакансию.
+
+Вакансия: [текст]
+Основа: «05_резюме_база» и «02_автобиография»
+
+1. Выдели 5–7 главных требований вакансии.
+2. Для каждого требования подбери из автобиографии самый сильный подходящий кейс.
+3. Замени в резюме менее подходящие пункты этими кейсами в формате XYZ.
+4. Перепиши Summary под эту роль: 2–3 предложения.
+5. Используй слова из вакансии, если они правдиво описывают мой опыт.
+6. Покажи, что поменялось: было → стало.
+
+Сохрани как «05_резюме_[компания]».</pre><button class="more">Показать целиком</button></div>
+<div class="box result"><span class="bicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg></span><div><span class="blabel">Хороший результат</span><p>Одна страница, в каждом пункте цифра, высокое совпадение с вакансией по ATS и ни одного выдуманного факта.</p></div></div>
+</section><section class="card" id="s6"><span class="kicker">Шаг 6 из 10</span><h2>LinkedIn</h2>
+<p class="why">LinkedIn нужен обязательно, и не только для поиска работы. На международном рынке его спрашивают на встречах и при любых знакомствах. Поэтому профиль должен быть заполнен качественно.</p>
+<h3><span class="num">6.1</span>Заполнение профиля</h3>
+<div class="prompt long" id="p18"><div class="pbar"><span>Промпт</span><button class="copy" data-copy="p18"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Помоги заполнить мой профиль LinkedIn на английском по «02_автобиография» и «05_резюме_база».
+
+Дай текст для разделов:
+1. Headline: 3 варианта до 220 символов, с ключевыми словами из «01_дашборд».
+2. About: 3 абзаца. Кто я и в чём моя сила, 2 кейса с цифрами, что ищу.
+3. Experience: для каждой должности 2–3 строки о компании и 3–5 пунктов с результатами.
+4. Skills: 20 навыков по приоритету, первые 3 самые важные для роли.
+5. Open to work: какие должности и локации указать.
+6. Подсказки: какую фотографию и обложку поставить, что добавить в Featured.
+
+Сохрани как «06_linkedin».</pre><button class="more">Показать целиком</button></div>
+<h3><span class="num">6.2</span>Коннекты</h3>
+<div class="prompt" id="p19"><div class="pbar"><span>Промпт</span><button class="copy" data-copy="p19"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Помоги собрать сеть в LinkedIn.
+
+Компании, куда я хочу податься: [список или «возьми из 01_вакансии»]
+
+1. Кого искать в каждой компании: какие должности (моя специальность и смежные роли).
+2. Поисковые запросы для LinkedIn.
+3. 3 варианта короткого сообщения к запросу на коннект (до 200 символов, на английском): без просьбы о работе, с поводом для знакомства.</pre></div>
+<aside class="callout tip"><span class="cicon"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span><div><span class="clabel">Совет</span><p class="chead">С кем коннектиться сначала.</p><p>С людьми вашей специальности и смежных ролей в компаниях, куда хотите податься. Потом эти контакты смогут вас порекомендовать.</p></div></aside>
+<h3><span class="num">6.3</span>Посты (по желанию)</h3>
+<p>Посты не обязательны. Но если интересно, почему бы и нет: даже без коннектов они собирают просмотры.</p>
+<div class="prompt" id="p20"><div class="pbar"><span>Промпт</span><button class="copy" data-copy="p20"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Предложи 5 идей для постов в LinkedIn по моему опыту из «02_автобиография». Для каждой: тема, первая строка, о чём пост в 2–3 предложениях. Без мотивационных клише.</pre></div>
+<div class="box result"><span class="bicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg></span><div><span class="blabel">Хороший результат</span><p>Профиль совпадает с резюме, в Headline есть название роли и ключевые слова.</p></div></div>
+</section><section class="card" id="s7"><span class="kicker">Шаг 7 из 10</span><h2>Сопроводительное письмо</h2>
+<p class="why">Письмо — короткое сообщение из трёх частей: кто вы и на какую должность, самый сильный релевантный кейс и почему нанять стоит именно вас. Конверсия отклика в собеседование низкая, поэтому один раз собираем банк вариантов из автобиографии, а под вакансию только собираем письмо из готовых частей.</p>
+<h3><span class="num">7.1</span>Банк вариантов</h3>
+<div class="prompt" id="p21"><div class="pbar"><span>Промпт</span><button class="copy" data-copy="p21"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Составь банк частей для сопроводительных писем на английском по «02_автобиография».
+
+Письмо состоит из 3 частей:
+1. Короткое представление и на какую должность откликаюсь: 3 варианта.
+2. Самый сильный релевантный кейс: по одному абзацу на каждое достижение из автобиографии (3–4 предложения, с цифрой).
+3. Почему стоит нанять меня: экспертиза, знание домена, успешные кейсы. 4–5 вариантов под разные типы компаний.
+
+Пометь каждую часть, под какие вакансии она подходит. Сохрани как «07_банк_писем».</pre></div>
+<h3><span class="num">7.2</span>Письмо под вакансию</h3>
+<div class="prompt" id="p22"><div class="pbar"><span>Промпт</span><button class="copy" data-copy="p22"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Собери сопроводительное письмо из «07_банк_писем» под вакансию.
+
+Вакансия: [текст]
+Компания: [название, чем занимается]
+
+1. Выбери самые подходящие части и подгони их под компанию.
+2. Объём: до 200 слов.
+3. Упомяни что-то конкретное о компании или продукте.
+4. Без шаблонных фраз вроде «I am writing to express my interest».</pre></div>
+<div class="box result"><span class="bicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg></span><div><span class="blabel">Хороший результат</span><p>Письмо собирается за 5 минут, и в нём есть кейс с цифрой.</p></div></div>
+</section><section class="card" id="s8"><span class="kicker">Шаг 8 из 10</span><h2>Вакансии, на которые нужно откликаться</h2>
+<p class="why">Откликаемся на вакансии, которые подходят вашему профилю. Компании ставят требования немного выше того, что ожидают, поэтому откликаться стоит при совпадении 60–70%. Чтобы не тратить на отбор часы, делаем скилл.</p>
+<h3><span class="num">8.1</span>Скилл «Отбор вакансий»</h3>
+<div class="prompt long" id="p23"><div class="pbar"><span>Промпт</span><button class="copy" data-copy="p23"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Сохрани для меня постоянную инструкцию «Отбор вакансий», чтобы я запускал(а) её, просто прислав вакансию.
+Если ты Claude Code или другой ИИ с доступом к файлам, создай скилл. Если ты чат, оформи текст ниже как инструкцию для проекта и подскажи, куда её вставить.
+
+Текст инструкции:
+---
+Отбор вакансий
+Когда я присылаю вакансию (текст или ссылку):
+1. Сравни её с «02_автобиография» и «05_резюме_база».
+2. Посчитай совпадение в процентах: обязательные требования весят больше желательных.
+3. Вердикт:
+   • 70% и выше — откликаемся;
+   • 60–69% — откликаемся, если компания интересная, и скажи, что подтянуть в отклике;
+   • ниже 60% — не тратим время, коротко объясни почему.
+4. Если откликаемся:
+   • какие требования закрываю и чем это подтверждаю;
+   • каких кейсов не хватает и чем их заменить;
+   • адаптированное резюме по правилам из шага 5.3;
+   • сопроводительное письмо из «07_банк_писем» по правилам из шага 7.2;
+   • где лучше откликнуться: найди страницу вакансии на сайте компании.
+5. Проверь отклик по чек-листу:
+   □ резюме адаптировано под вакансию
+   □ в резюме есть опыт, нужный именно этой вакансии
+   □ письмо написано под компанию и вакансию
+   □ отклик через сайт компании, а не через сторонние площадки и не через Easy Apply в LinkedIn
+   □ почта для отклика на Gmail
+6. Добавь вакансию в «трекер_откликов» со статусом «готов к отклику» или «пропускаем».
+Если я присылаю сразу несколько вакансий, сначала дай короткую таблицу: компания | должность | совпадение | вердикт, и только потом готовь отклики на подходящие.
+---</pre><button class="more">Показать целиком</button></div>
+<div class="box run"><span class="bicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg></span><div><span class="blabel">Запуск</span><p>Пришлите вакансию или сразу несколько.</p></div></div>
+<aside class="callout warn"><span class="cicon"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></svg></span><div><span class="clabel">Важно</span><p class="chead">Не откликайтесь через Easy Apply.</p><p>Он не работает, агентства не рекомендуют так подаваться. Лучше откликаться через сайт компании.</p></div></aside>
+<aside class="callout tip"><span class="cicon"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span><div><span class="clabel">Совет</span><p class="chead">Из чего состоит качественный отклик.</p><p>Адаптированное резюме с опытом, нужным именно этой вакансии, письмо под компанию и вакансию, отклик через сайт компании и почта на Gmail.</p></div></aside>
+<h3><span class="num">8.2</span>Поиск вакансий</h3>
+<p>Если ИИ умеет искать в интернете:</p>
+<div class="prompt" id="p24"><div class="pbar"><span>Промпт</span><button class="copy" data-copy="p24"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Найди вакансии [должность] в [страны] за последнюю неделю. Для каждой посчитай совпадение по скиллу «Отбор вакансий» и покажи только те, где 60% и выше, в таблице: компания | должность | страна | совпадение | ссылка на сайт компании.</pre></div>
+<div class="box result"><span class="bicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg></span><div><span class="blabel">Хороший результат</span><p>На отбор уходит несколько минут, отклики уходят только на подходящие вакансии, и каждый проходит чек-лист.</p></div></div>
+</section><section class="card" id="s9"><span class="kicker">Шаг 9 из 10</span><h2>Собеседования</h2>
+<p class="why">Обязательно готовимся к каждому собеседованию. Составляем пул вопросов по вакансии, по вашему резюме (будут уточняющие вопросы) и по технологиям и инструментам, которые использует компания. На каждый вопрос пишем ответ по STAR.</p>
+<h3><span class="num">9.1</span>Пул вопросов под собеседование</h3>
+<div class="prompt long" id="p25"><div class="pbar"><span>Промпт</span><button class="copy" data-copy="p25"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>У меня собеседование. Помоги подготовиться.
+
+Вакансия: [текст]
+Компания: [название, чем занимается]
+Резюме, которое я отправил(а): [«05_резюме_[компания]» или текст]
+Этап: [HR / техническое / с менеджером / финальное]
+
+1. Расскажи о компании: продукт, клиенты, недавние новости (если можешь искать в интернете; если нет, скажи, что проверить самому/самой).
+2. Составь вопросы:
+   • 5 по вакансии и роли;
+   • 5 уточняющих по моему резюме: о каждом пункте, к которому могут придраться;
+   • 5 по технологиям и инструментам компании;
+   • 3 о мотивации: почему эта компания, почему эта страна, почему сейчас.
+3. На каждый вопрос напиши план ответа по STAR на английском по «02_автобиография». Где подходит ответ из «04_вопросы_STAR», возьми его и адаптируй.
+4. 5 вопросов, которые я могу задать в конце.
+
+Сохрани как «09_собеседование_[компания]» и добавь новые вопросы в «04_вопросы_STAR», чтобы тренер собеседований их тоже спрашивал.</pre><button class="more">Показать целиком</button></div>
+<h3><span class="num">9.2</span>Репетиция</h3>
+<div class="prompt" id="p26"><div class="pbar"><span>Промпт</span><button class="copy" data-copy="p26"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Проведи со мной репетицию собеседования по «09_собеседование_[компания]». Ты интервьюер этой компании, этап [этап]. Задай 8 вопросов по одному на английском. Разбор на русском в конце: оценка каждого ответа от 1 до 10, что улучшить, какие вопросы повторить ещё раз.</pre></div>
+<div class="box result"><span class="bicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg></span><div><span class="blabel">Хороший результат</span><p>К каждому вопросу есть план ответа с цифрой, и вы проговорили их вслух хотя бы раз.</p></div></div>
+</section><section class="card" id="s10"><span class="kicker">Шаг 10 из 10</span><h2>Нетворкинг</h2>
+<p class="why">Сейчас самый действенный способ найти работу — рефералы, то есть люди, которые могут порекомендовать вас компании. Иначе пробиться через поток кандидатов тяжело. Поэтому сохраняем контакты всех людей: кто они и где работают. Чтобы не только искать работу, но и задавать вопросы, общаться и поддерживать связь.</p>
+<h3><span class="num">10.1</span>База контактов</h3>
+<div class="prompt" id="p27"><div class="pbar"><span>Промпт</span><button class="copy" data-copy="p27"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Создай мою базу контактов и сохрани как «10_контакты».
+
+Таблица: имя | компания | должность | страна | где познакомились | дата | о чём говорили | чем могу быть полезен/полезна я | следующий шаг | дата следующего шага
+
+Когда я пишу «новый контакт» и рассказываю о человеке своими словами, добавляй строку сам. Если чего-то не хватает, спроси.
+Раз в неделю, когда я спрашиваю «кому написать», показывай людей, у которых подошла дата следующего шага.</pre></div>
+<h3><span class="num">10.2</span>Сообщения</h3>
+<div class="prompt" id="p28"><div class="pbar"><span>Промпт</span><button class="copy" data-copy="p28"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Помоги написать сообщение в LinkedIn на английском.
+
+Кому: [должность, компания, откуда знаю или «незнаком»]
+Цель: [задать вопрос о компании / попросить рекомендацию / поддержать связь]
+
+Правила:
+- До 500 символов.
+- Без просьбы о работе в первом сообщении незнакомому человеку.
+- Если прошу рекомендацию: укажи вакансию, почему я подхожу (1 кейс с цифрой), и предложи отправить резюме.
+- 2 варианта: короче и теплее.</pre></div>
+<aside class="callout tip"><span class="cicon"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span><div><span class="clabel">Совет</span><p class="chead">Сохраняйте все контакты с самого начала.</p><p>Даже если сейчас человек не может помочь с работой, он может ответить на вопросы или порекомендовать вас позже.</p></div></aside>
+<div class="box result"><span class="bicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg></span><div><span class="blabel">Хороший результат</span><p>У каждого контакта есть следующий шаг и дата.</p></div></div>
+</section><section class="card" id="final"><span class="kicker">Финал</span><h2>Трекер откликов</h2>
+<p class="why">Нужно вести статистику откликов: кому-то написать и напомнить о себе, где-то проверить почту, прочитать письма. Это тоже можно автоматизировать с ИИ. Главное — продумать систему так, чтобы она работала стабильно и предсказуемо.</p>
+<h3>Скилл «Трекер откликов»</h3>
+<div class="prompt long" id="p29"><div class="pbar"><span>Промпт</span><button class="copy" data-copy="p29"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Сохрани для меня постоянную инструкцию «Трекер откликов», чтобы я запускал(а) её фразой «статус откликов».
+Если ты Claude Code или другой ИИ с доступом к файлам, создай скилл. Если ты чат, оформи текст ниже как инструкцию для проекта и подскажи, куда её вставить.
+
+Текст инструкции:
+---
+Трекер откликов
+Веди таблицу «трекер_откликов»:
+дата отклика | компания | должность | страна | совпадение % | где откликнулся(-ась) | версия резюме | контакт в компании | статус | дата следующего шага | что сделать
+
+Статусы: готов к отклику → отправлен → ответ HR → собеседование (этап) → оффер / отказ / нет ответа.
+
+Когда я пишу «откликнулся(-ась) в [компания]», «ответили из [компания]» или «отказ от [компания]», обновляй строку сам.
+
+Когда я пишу «статус откликов»:
+1. Короткая сводка: сколько отправлено, сколько ответов, сколько собеседований, конверсия отклика в собеседование.
+2. Кому пора напомнить о себе: нет ответа 7–10 дней.
+3. Где проверить почту или ответить на письмо.
+4. Какие собеседования впереди и что к ним подготовить (по шагу 9).
+5. Вывод: если конверсия низкая, что поменять в отборе вакансий, резюме или письмах.
+
+Если у тебя есть доступ к почте, предложи проверять ответы работодателей там, но ничего не отправляй без моего «да».
+---</pre><button class="more">Показать целиком</button></div>
+<div class="box run"><span class="bicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg></span><div><span class="blabel">Запуск</span><p>Пишите «статус откликов» раз в неделю.</p></div></div>
+<div class="box result"><span class="bicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg></span><div><span class="blabel">Хороший результат</span><p>Раз в неделю видно, что работает, что нет и кому написать.</p></div></div>
+<p class="finale">Мы прошли путь от идеи до отклика и нетворкинга. Это сложно, но возможно. Удачи на рынке труда!</p>
+</section>
+
+<footer class="foot"><span>Кристина Стребкова</span><span>Рабочие будни Тины</span></footer>
+</main>
+
+<div class="toast" id="toast">Скопировано</div>
+<script>const GUIDE = "Ты мой карьерный помощник. Я хочу перейти на международный рынок труда. Ниже гайд из 10 шагов. Проведи меня по нему.\n\nКак работаем:\n1. Идём строго по шагам, по одному. В начале шага в двух-трёх предложениях объясни, что мы делаем и зачем.\n2. Если для шага мне нужно что-то сделать самому (найти вакансии, записать консультацию), скажи об этом и подожди меня.\n3. В конце шага покажи результат, спроси, всё ли устраивает, и только потом переходи дальше.\n4. Ничего не придумывай про мой опыт, цифры и компании. Если данных не хватает, спроси меня.\n5. Общаемся по-русски. Резюме, LinkedIn, письма и ответы на собеседовании пишем на английском.\n6. Если ты умеешь работать с файлами, сохраняй результат каждого шага в папку «Международный рынок» под номером шага. Если не умеешь, выдавай результат одним сообщением с названием файла, чтобы я его сохранил(а).\n7. Если я вернусь позже, спроси, на каком шаге мы остановились, и попроси прислать файлы прошлых шагов.\n8. Команды, которые я могу написать в любой момент: «где мы?» — напомни шаг и что осталось; «не понимаю» — объясни проще и с примером; «пропустить» — переходим к следующему шагу; «пауза» — подведи итог, чтобы я мог(ла) вернуться позже.\n\nНачни со знакомства: спроси, кем я работаю, в каких странах хочу искать работу и есть ли у меня уже резюме или LinkedIn. Задавай по одному вопросу.\n\n---\n\n# Гайд: Переход на международный рынок\n\nКвадратные скобки [ ] я заполняю сам(а). Файлы с названиями в «кавычках» — результаты прошлых шагов.\n\n## Шаг 1. Поиск себя\n\n**Зачем.** Звучит экзистенциально, но задача простая. Привычные специальности на международном рынке часто называются иначе, а после изменений в IT роли смешались. Ещё в каждой стране поиск работы устроен по-своему. На этом шаге выясняем, как называется ваша специальность и что требуется от таких специалистов.\n\n### 1.1 Как называется моя специальность\n\n```\nПомоги понять, как называется моя специальность на международном рынке.\n\nЧто я делаю на работе: [2–5 предложений своими словами]\nСтраны, где ищу работу: [страны]\n\nДай:\n1. 3–5 названий должности, под которыми такие вакансии публикуют в этих странах. Для каждого одной строкой: чем отличается от остальных.\n2. Какое название подходит мне больше всего и почему.\n3. Поисковые запросы для LinkedIn и других площадок: название + 2–3 синонима.\n4. Какие площадки для поиска работы популярны в моих странах.\n```\n\n### 1.2 Разбор вакансий в таблицу\n\n**Сделайте сами.** Откройте LinkedIn или другую площадку, выберите страну и вакансии за последнюю неделю, максимум за две. Скопируйте тексты вакансий.\n\n```\nСейчас я буду присылать тексты вакансий по одной или пачкой. Перед каждой укажу страну.\n\nДля каждой вакансии добавь строку в таблицу:\nстрана | компания | чем занимается компания | размер компании (если указан) | название должности | уровень | обязательные требования | желательные требования | инструменты и технологии | требования к английскому и другим языкам | формат работы (офис, гибрид, удалёнка) | релокация или виза | зарплата (если указана)\n\nПравила:\n- Записывай только то, что есть в тексте. Если чего-то нет, ставь «—».\n- Про компанию можешь дописать из открытых данных, но пометь это «(по открытым данным)».\n- После каждой пачки пиши, сколько вакансий в таблице и по каким странам.\n- Когда я напишу «готово», покажи всю таблицу и сохрани её как «01_вакансии».\n```\n\n> **Совет. Привыкайте к LinkedIn сразу.** Можно взять любую площадку, но на международном рынке LinkedIn понадобится всё равно.\n\n> **Совет. Выборка должна быть широкой.** Чем больше вакансий и стран, тем точнее портрет кандидата в конце шага.\n\n### 1.3 Расширить выборку\n\n```\nРасширь выборку для таблицы «01_вакансии».\n\n1. Найди ещё вакансии по моей специальности [название] в [страны] за последние 2 недели: на других площадках и на сайтах компаний в этих странах.\n2. Добавь их в таблицу в том же формате, к каждой поставь ссылку.\n3. Если ты не можешь искать в интернете, скажи об этом и дай мне список: какие площадки и какие компании в этих странах проверить, с поисковыми запросами. Я пришлю тексты сам(а).\n4. В конце скажи, достаточно ли вакансий для выводов по каждой стране, и если нет, сколько ещё нужно.\n```\n\n### 1.4 Отчёт-дашборд\n\n```\nПо таблице «01_вакансии» сделай отчёт-дашборд, чтобы я понимал(а), каким должен быть подходящий кандидат на мою роль.\n\nВ отчёте:\n1. Самые частые требования: топ-15 с долей вакансий, где они встречаются.\n2. Самые частые инструменты и технологии: топ-15 с долей.\n3. Что требуют почти везде, а что встречается редко.\n4. Чем отличаются страны: требования, английский, формат работы, зарплаты (если есть).\n5. Какие компании нанимают чаще всего и в каких сферах.\n6. Портрет подходящего кандидата в 5–7 пунктах.\n\nЕсли умеешь делать графики или HTML-страницы, сделай наглядную страницу с диаграммами и сохрани как «01_дашборд». Если нет, сделай таблицы и короткие выводы текстом.\n```\n\n**Хороший результат.** По отчёту понятно, что вы должны уметь, чтобы подходить на роль. В таблице нет пустых строк, и по каждой стране достаточно вакансий для выводов.\n\n---\n\n## Шаг 2. Сравнение и оценка\n\n**Зачем.** Собираем весь опыт в один файл, автобиографию. Она понадобится почти на каждом шаге дальше: резюме, LinkedIn, письма, собеседования. Особое внимание цифрам и инструментам: в резюме только ими можно доказать, что опыт настоящий.\n\n### 2.1 Короткое интервью\n\nОколо 15 минут, вопросы разных типов. Отвечать можно голосом.\n\n```\nПроведи со мной короткое профессиональное интервью, чтобы собрать мою автобиографию. Займёт около 15 минут, поэтому не растягивай.\n\nПравила:\n- Один вопрос за раз.\n- Чередуй типы вопросов, чтобы было легко:\n  • выбор из вариантов (я отвечаю буквой или цифрой);\n  • короткий ответ одним словом или числом;\n  • «расскажи историю» (я надиктую голосом);\n  • уточнение цифрами: если я рассказал(а) о результате, предложи 3–4 варианта, чем его измерить (деньги, время, люди, объём, сложность), и спроси, что из этого я знаю хотя бы примерно.\n- Варианты для выбора бери из таблицы «01_вакансии», если она есть.\n- Не больше 4 вопросов на блок.\n\nБлоки:\n1. Компании: где работал(а), чем занимается компания, сколько клиентов, сотрудников, проектов или модулей, оборот (если важно для моей роли).\n2. Функции: что делал(а) каждый день и какие были необычные задачи.\n3. Инструменты: чем пользовался(-ась) и для каких задач.\n4. Достижения: ситуации, которыми я горжусь и которые выделяют меня как специалиста.\n\nПосле каждого блока одной строкой скажи, что записал, и спроси, всё ли верно.\nВ конце собери автобиографию по шаблону ниже и сохрани как «02_автобиография». Пиши только то, что я сказал(а). Где цифры нет, ставь [уточнить].\n\nШаблон:\n## Компании (для каждой: название, сфера, масштаб, мои даты, моя роль)\n## Функции (базовые и необычные)\n## Инструменты (инструмент → для каких задач)\n## Достижения (для каждого: ситуация, что сделал(а), чем, результат в цифрах)\n```\n\n> **Совет. Удобнее голосом.** Можно надиктовать опыт в заметки телефона или включить голосовой режим в ChatGPT или Claude.\n\n> **Если есть свои заметки.** Отправьте их этим промптом вместо интервью.\n\n```\nВот мои заметки о моём опыте: [текст или расшифровка]\nРазложи их по шаблону автобиографии: компании, функции, инструменты, достижения. Ничего не добавляй от себя. Потом задай мне не больше 10 коротких вопросов, чтобы добавить недостающие цифры и инструменты.\n```\n\n### 2.2 Доказательства для каждого достижения\n\n```\nПройдись по разделу «Достижения» в «02_автобиография».\nДля каждого достижения предложи 3–4 варианта, какими цифрами или фактами его можно подтвердить: сколько денег, сколько времени, сколько человек, какой объём, в чём была сложность.\nСпрашивай меня по одному достижению. Мои ответы сразу вписывай в файл. Где я не знаю точно, вписывай примерную оценку с пометкой «≈».\n```\n\n> **Совет. Не ленитесь на этом шаге.** Из автобиографии потом соберутся резюме, LinkedIn, письма и ответы на собеседованиях.\n\n### 2.3 Сравнение с рынком\n\n```\nСравни мою автобиографию «02_автобиография» с отчётом «01_дашборд».\n\n1. Совпадение с портретом кандидата в процентах, отдельно по каждой стране.\n2. Что у меня уже есть: требования, которые я закрываю, и чем это подтверждается в автобиографии.\n3. Чего не хватает: каждый пробел с пометкой «быстро закрыть (до месяца)» или «долго».\n4. Мои сильные стороны, которые редко встречаются у других кандидатов.\n5. Какая должность и какие страны подходят мне больше всего сейчас.\n\nСохрани как «02_сравнение».\n```\n\n**Хороший результат.** У каждого достижения есть цифра или пометка «≈». По сравнению видно, что закрывать в первую очередь.\n\n---\n\n## Шаг 3. Английский\n\n**Зачем.** Узнать, какие шансы у вас есть сейчас и что нужно подтянуть именно для собеседований и работы. Есть два варианта.\n\n### 3.1 Вариант 1. Разбор консультации\n\n**Сделайте сами.** Сходите на бесплатную консультацию к специалисту, в агентство или к репетитору, которые оценивают уровень английского под собеседования и работу. Запишите всю консультацию на диктофон и расшифруйте запись любым сервисом.\n\n> **Важно. Запишите всю консультацию.** Без записи ИИ нечего будет анализировать.\n\n> **Важно. Не попадитесь на крючок.** Цель консультации — бесплатно узнать свои шансы и что наверстать. Покупать курс сразу не обязательно.\n\n```\nВот расшифровка моей консультации по английскому для собеседований и работы: [текст]\n\nПроанализируй:\n1. Мой уровень по CEFR (A2–C2) отдельно: беглость, грамматика, словарь, произношение (если о нём есть данные), понимание вопросов.\n2. Мои повторяющиеся ошибки: ошибка → как правильно → пример.\n3. Каких слов мне не хватало в профессиональных темах.\n4. Какие шансы на собеседовании на роль [должность] в [страна] с таким уровнем.\n5. Зоны роста: 3–5 пунктов по приоритету.\n6. Отдели советы по делу от продажи курсов: что из рекомендаций консультанта реально нужно, а что можно сделать самостоятельно и бесплатно.\n\nСохрани как «03_английский_оценка».\n```\n\n### 3.2 Вариант 2. Мок-интервью\n\n```\nПроведи со мной мок-интервью на английском на роль [должность] в [страна]. Вопросы бери из требований в «01_вакансии» и из моего опыта в «02_автобиография».\n\nПравила:\n- 8 вопросов: 2 о себе и мотивации, 3 о моём опыте и кейсах, 3 по навыкам и инструментам из вакансий.\n- Один вопрос за раз. Я отвечаю голосом или текстом.\n- Во время интервью ничего не оценивай и не исправляй, веди себя как интервьюер.\n\nПосле последнего вопроса дай разбор на русском:\n1. Уровень по CEFR и шансы пройти такое интервью.\n2. Лучший и самый слабый ответ, почему.\n3. Мои ошибки: ошибка → как правильно.\n4. Зоны роста: 3–5 пунктов по приоритету.\n\nСохрани как «03_английский_оценка».\n```\n\n**Хороший результат.** У вас есть список конкретных ошибок и зон роста, а не общее «нужно подтянуть язык».\n\n---\n\n## Шаг 4. Укрепление английского\n\n**Зачем.** Это долгий шаг, поэтому начинаем его сейчас, и дальше он идёт параллельно со всеми остальными. Важно сделать две вещи: понять, чего не хватает, и тренировать собеседование постоянно.\n\n### 4.1 Чего не хватает и чем закрыть\n\n```\nПо «03_английский_оценка» и «01_вакансии» определи, чего мне не хватает в английском:\n- профессиональной терминологии;\n- знаний по специальности на английском;\n- деловой переписки и общения;\n- или всё есть, и нужна практика речи.\n\nДля каждого пункта:\n1. Что именно подтянуть (конкретные темы).\n2. Чем закрыть бесплатно: какие курсы по моей специальности на английском, YouTube-каналы, книги в оригинале. Называй только то, в чём уверен, и пометь, что ссылки нужно проверить.\n3. Сколько времени в неделю на это закладывать.\n\nОтдельно собери глоссарий: 50 терминов из вакансий в «01_вакансии», которые мне нужно уверенно знать. Формат: термин | перевод | пример фразы из рабочего контекста.\n\nСохрани как «04_план_английского» и «04_глоссарий».\n```\n\n> **Совет. Учите язык через свою специальность.** Курс по своей теме на английском даёт много нужных слов сразу.\n\n### 4.2 Пул вопросов и ответы по STAR\n\n```\nСоставь пул вопросов для собеседования на роль [должность] и помоги написать ответы по STAR.\n\n1. Вопросы: 10 о себе и мотивации, 10 поведенческих (конфликт, ошибка, сроки, сложный стейкхолдер, лидерство и т.п.), 10 по моей специальности. Учитывай «01_вакансии».\n2. Для каждого вопроса подбери подходящий случай из «02_автобиография».\n3. Напиши план ответа по STAR на английском: Situation, Task, Action, Result (с цифрой). План, а не текст для заучивания: 4 коротких пункта, которые легко вспомнить.\n4. Если для вопроса в автобиографии нет подходящего случая, спроси меня.\n\nСохрани как «04_вопросы_STAR».\n```\n\n### 4.3 Скилл «Тренер собеседований»\n\nЕжедневная тренировка в формате карточек: ИИ задаёт вопрос, вы отвечаете голосом, он ставит оценку, предлагает улучшения и проверяет английский.\n\n```\nСохрани для меня постоянную инструкцию «Тренер собеседований», чтобы я запускал(а) её фразой «тренировка».\nЕсли ты Claude Code или другой ИИ с доступом к файлам, создай скилл. Если ты чат, оформи текст ниже как инструкцию для проекта и подскажи, куда её вставить.\n\nТекст инструкции:\n---\nТренер собеседований\nКогда я пишу «тренировка»:\n1. Возьми 5 вопросов из «04_вопросы_STAR». Сначала те, где у меня были низкие оценки или которые давно не повторялись.\n2. Задавай по одному на английском, как интервьюер. Я отвечаю голосом.\n3. После каждого ответа:\n   • оценка от 1 до 10 за содержание (есть ли S, T, A, R и цифра в результате);\n   • оценка от 1 до 10 за английский;\n   • 1–2 ошибки в языке: как было → как правильно;\n   • улучшенная версия ответа в 3–4 предложениях;\n   • сравнение с моей прошлой оценкой по этому вопросу.\n4. В конце тренировки: средняя оценка, лучший и слабый вопрос, что повторить завтра.\n5. Записывай оценки в «04_журнал_тренировок»: дата | вопрос | содержание | английский.\nГовори коротко. Объяснения на русском, сам ответ и вопросы на английском.\n---\n```\n\n**Запуск.** Напишите «тренировка». В голосовом режиме ИИ задаёт вопросы вслух.\n\n> **Совет. Сделайте это ежедневной рутиной.** Английский должен стать частью жизни и подготовки: на международном рынке профессионализм слышно по тому, как вы говорите и объясняете. Всё решается практикой.\n\n> **Совет. Добавляйте «пока что».** Как говорит Андрей Дороничев, всегда добавляйте «пока что»: пока что не можете, а потом точно сможете.\n\n**Хороший результат.** Оценки в журнале растут, а слабые вопросы повторяются чаще сильных.\n\n---\n\n## Шаг 5. Резюме\n\n**Зачем.** Собираем международное резюме и учимся быстро адаптировать его под вакансию.\n\n### 5.1 Базовое резюме\n\n```\nСоставь моё резюме на английском на роль [должность] по «02_автобиография» и «01_дашборд».\n\nПравила:\n1. 1 страница. 1,5–2 только если весь опыт на них релевантен и кейсы правда сильные.\n2. Международная структура: без фото, возраста, семейного положения и адреса (только город и страна), обычный шрифт, без таблиц, колонок, иконок и разделителей.\n3. Блоки: Contact, Summary, Experience, Skills, Education, Languages.\n4. Каждый пункт в опыте по формуле XYZ: «Accomplished [результат], as measured by [цифра], by doing [действие] using [инструмент]». В каждом пункте есть действие, инструмент, результат и польза для бизнеса.\n5. Ключевые слова берём из самых частых требований в «01_дашборд», но только те, что подтверждаются моим опытом.\n6. Ничего не придумывай. Где не хватает цифры, ставь [уточнить].\n\nПокажи резюме, потом список того, что нужно уточнить. Сохрани как «05_резюме_база».\n```\n\n> **Важно. Что контролировать.** Одна страница. Без фото, возраста и лишних разделителей. Каждый кейс по XYZ: действие, инструмент, результат и польза для бизнеса.\n\n### 5.2 Проверка ATS\n\n```\nПроверь «05_резюме_база», как это сделал бы ATS-фильтр, на вакансию ниже.\n\nВакансия: [текст вакансии]\n\n1. Процент совпадения по ключевым словам.\n2. Ключевые слова из вакансии, которых нет в резюме, но которые подтверждаются «02_автобиография».\n3. Что может помешать ATS прочитать файл: таблицы, колонки, нестандартные заголовки, картинки.\n4. Пункты без цифр или без результата.\n5. Исправленная версия проблемных пунктов.\n```\n\n### 5.3 Адаптация под вакансию\n\nМногие советуют менять только Summary. Я предпочитаю подбирать под вакансию кейсы из своего опыта, и этот промпт работает так же.\n\n```\nАдаптируй моё резюме под вакансию.\n\nВакансия: [текст]\nОснова: «05_резюме_база» и «02_автобиография»\n\n1. Выдели 5–7 главных требований вакансии.\n2. Для каждого требования подбери из автобиографии самый сильный подходящий кейс.\n3. Замени в резюме менее подходящие пункты этими кейсами в формате XYZ.\n4. Перепиши Summary под эту роль: 2–3 предложения.\n5. Используй слова из вакансии, если они правдиво описывают мой опыт.\n6. Покажи, что поменялось: было → стало.\n\nСохрани как «05_резюме_[компания]».\n```\n\n**Хороший результат.** Одна страница, в каждом пункте цифра, высокое совпадение с вакансией по ATS и ни одного выдуманного факта.\n\n---\n\n## Шаг 6. LinkedIn\n\n**Зачем.** LinkedIn нужен обязательно, и не только для поиска работы. На международном рынке его спрашивают на встречах и при любых знакомствах. Поэтому профиль должен быть заполнен качественно.\n\n### 6.1 Заполнение профиля\n\n```\nПомоги заполнить мой профиль LinkedIn на английском по «02_автобиография» и «05_резюме_база».\n\nДай текст для разделов:\n1. Headline: 3 варианта до 220 символов, с ключевыми словами из «01_дашборд».\n2. About: 3 абзаца. Кто я и в чём моя сила, 2 кейса с цифрами, что ищу.\n3. Experience: для каждой должности 2–3 строки о компании и 3–5 пунктов с результатами.\n4. Skills: 20 навыков по приоритету, первые 3 самые важные для роли.\n5. Open to work: какие должности и локации указать.\n6. Подсказки: какую фотографию и обложку поставить, что добавить в Featured.\n\nСохрани как «06_linkedin».\n```\n\n### 6.2 Коннекты\n\n```\nПомоги собрать сеть в LinkedIn.\n\nКомпании, куда я хочу податься: [список или «возьми из 01_вакансии»]\n\n1. Кого искать в каждой компании: какие должности (моя специальность и смежные роли).\n2. Поисковые запросы для LinkedIn.\n3. 3 варианта короткого сообщения к запросу на коннект (до 200 символов, на английском): без просьбы о работе, с поводом для знакомства.\n```\n\n> **Совет. С кем коннектиться сначала.** С людьми вашей специальности и смежных ролей в компаниях, куда хотите податься. Потом эти контакты смогут вас порекомендовать.\n\n### 6.3 Посты (по желанию)\n\nПосты не обязательны. Но если интересно, почему бы и нет: даже без коннектов они собирают просмотры.\n\n```\nПредложи 5 идей для постов в LinkedIn по моему опыту из «02_автобиография». Для каждой: тема, первая строка, о чём пост в 2–3 предложениях. Без мотивационных клише.\n```\n\n**Хороший результат.** Профиль совпадает с резюме, в Headline есть название роли и ключевые слова.\n\n---\n\n## Шаг 7. Сопроводительное письмо\n\n**Зачем.** Письмо — короткое сообщение из трёх частей: кто вы и на какую должность, самый сильный релевантный кейс и почему нанять стоит именно вас. Конверсия отклика в собеседование низкая, поэтому один раз собираем банк вариантов из автобиографии, а под вакансию только собираем письмо из готовых частей.\n\n### 7.1 Банк вариантов\n\n```\nСоставь банк частей для сопроводительных писем на английском по «02_автобиография».\n\nПисьмо состоит из 3 частей:\n1. Короткое представление и на какую должность откликаюсь: 3 варианта.\n2. Самый сильный релевантный кейс: по одному абзацу на каждое достижение из автобиографии (3–4 предложения, с цифрой).\n3. Почему стоит нанять меня: экспертиза, знание домена, успешные кейсы. 4–5 вариантов под разные типы компаний.\n\nПометь каждую часть, под какие вакансии она подходит. Сохрани как «07_банк_писем».\n```\n\n### 7.2 Письмо под вакансию\n\n```\nСобери сопроводительное письмо из «07_банк_писем» под вакансию.\n\nВакансия: [текст]\nКомпания: [название, чем занимается]\n\n1. Выбери самые подходящие части и подгони их под компанию.\n2. Объём: до 200 слов.\n3. Упомяни что-то конкретное о компании или продукте.\n4. Без шаблонных фраз вроде «I am writing to express my interest».\n```\n\n**Хороший результат.** Письмо собирается за 5 минут, и в нём есть кейс с цифрой.\n\n---\n\n## Шаг 8. Вакансии, на которые нужно откликаться\n\n**Зачем.** Откликаемся на вакансии, которые подходят вашему профилю. Компании ставят требования немного выше того, что ожидают, поэтому откликаться стоит при совпадении 60–70%. Чтобы не тратить на отбор часы, делаем скилл.\n\n### 8.1 Скилл «Отбор вакансий»\n\n```\nСохрани для меня постоянную инструкцию «Отбор вакансий», чтобы я запускал(а) её, просто прислав вакансию.\nЕсли ты Claude Code или другой ИИ с доступом к файлам, создай скилл. Если ты чат, оформи текст ниже как инструкцию для проекта и подскажи, куда её вставить.\n\nТекст инструкции:\n---\nОтбор вакансий\nКогда я присылаю вакансию (текст или ссылку):\n1. Сравни её с «02_автобиография» и «05_резюме_база».\n2. Посчитай совпадение в процентах: обязательные требования весят больше желательных.\n3. Вердикт:\n   • 70% и выше — откликаемся;\n   • 60–69% — откликаемся, если компания интересная, и скажи, что подтянуть в отклике;\n   • ниже 60% — не тратим время, коротко объясни почему.\n4. Если откликаемся:\n   • какие требования закрываю и чем это подтверждаю;\n   • каких кейсов не хватает и чем их заменить;\n   • адаптированное резюме по правилам из шага 5.3;\n   • сопроводительное письмо из «07_банк_писем» по правилам из шага 7.2;\n   • где лучше откликнуться: найди страницу вакансии на сайте компании.\n5. Проверь отклик по чек-листу:\n   □ резюме адаптировано под вакансию\n   □ в резюме есть опыт, нужный именно этой вакансии\n   □ письмо написано под компанию и вакансию\n   □ отклик через сайт компании, а не через сторонние площадки и не через Easy Apply в LinkedIn\n   □ почта для отклика на Gmail\n6. Добавь вакансию в «трекер_откликов» со статусом «готов к отклику» или «пропускаем».\nЕсли я присылаю сразу несколько вакансий, сначала дай короткую таблицу: компания | должность | совпадение | вердикт, и только потом готовь отклики на подходящие.\n---\n```\n\n**Запуск.** Пришлите вакансию или сразу несколько.\n\n> **Важно. Не откликайтесь через Easy Apply.** Он не работает, агентства не рекомендуют так подаваться. Лучше откликаться через сайт компании.\n\n> **Совет. Из чего состоит качественный отклик.** Адаптированное резюме с опытом, нужным именно этой вакансии, письмо под компанию и вакансию, отклик через сайт компании и почта на Gmail.\n\n### 8.2 Поиск вакансий\n\nЕсли ИИ умеет искать в интернете:\n\n```\nНайди вакансии [должность] в [страны] за последнюю неделю. Для каждой посчитай совпадение по скиллу «Отбор вакансий» и покажи только те, где 60% и выше, в таблице: компания | должность | страна | совпадение | ссылка на сайт компании.\n```\n\n**Хороший результат.** На отбор уходит несколько минут, отклики уходят только на подходящие вакансии, и каждый проходит чек-лист.\n\n---\n\n## Шаг 9. Собеседования\n\n**Зачем.** Обязательно готовимся к каждому собеседованию. Составляем пул вопросов по вакансии, по вашему резюме (будут уточняющие вопросы) и по технологиям и инструментам, которые использует компания. На каждый вопрос пишем ответ по STAR.\n\n### 9.1 Пул вопросов под собеседование\n\n```\nУ меня собеседование. Помоги подготовиться.\n\nВакансия: [текст]\nКомпания: [название, чем занимается]\nРезюме, которое я отправил(а): [«05_резюме_[компания]» или текст]\nЭтап: [HR / техническое / с менеджером / финальное]\n\n1. Расскажи о компании: продукт, клиенты, недавние новости (если можешь искать в интернете; если нет, скажи, что проверить самому/самой).\n2. Составь вопросы:\n   • 5 по вакансии и роли;\n   • 5 уточняющих по моему резюме: о каждом пункте, к которому могут придраться;\n   • 5 по технологиям и инструментам компании;\n   • 3 о мотивации: почему эта компания, почему эта страна, почему сейчас.\n3. На каждый вопрос напиши план ответа по STAR на английском по «02_автобиография». Где подходит ответ из «04_вопросы_STAR», возьми его и адаптируй.\n4. 5 вопросов, которые я могу задать в конце.\n\nСохрани как «09_собеседование_[компания]» и добавь новые вопросы в «04_вопросы_STAR», чтобы тренер собеседований их тоже спрашивал.\n```\n\n### 9.2 Репетиция\n\n```\nПроведи со мной репетицию собеседования по «09_собеседование_[компания]». Ты интервьюер этой компании, этап [этап]. Задай 8 вопросов по одному на английском. Разбор на русском в конце: оценка каждого ответа от 1 до 10, что улучшить, какие вопросы повторить ещё раз.\n```\n\n**Хороший результат.** К каждому вопросу есть план ответа с цифрой, и вы проговорили их вслух хотя бы раз.\n\n---\n\n## Шаг 10. Нетворкинг\n\n**Зачем.** Сейчас самый действенный способ найти работу — рефералы, то есть люди, которые могут порекомендовать вас компании. Иначе пробиться через поток кандидатов тяжело. Поэтому сохраняем контакты всех людей: кто они и где работают. Чтобы не только искать работу, но и задавать вопросы, общаться и поддерживать связь.\n\n### 10.1 База контактов\n\n```\nСоздай мою базу контактов и сохрани как «10_контакты».\n\nТаблица: имя | компания | должность | страна | где познакомились | дата | о чём говорили | чем могу быть полезен/полезна я | следующий шаг | дата следующего шага\n\nКогда я пишу «новый контакт» и рассказываю о человеке своими словами, добавляй строку сам. Если чего-то не хватает, спроси.\nРаз в неделю, когда я спрашиваю «кому написать», показывай людей, у которых подошла дата следующего шага.\n```\n\n### 10.2 Сообщения\n\n```\nПомоги написать сообщение в LinkedIn на английском.\n\nКому: [должность, компания, откуда знаю или «незнаком»]\nЦель: [задать вопрос о компании / попросить рекомендацию / поддержать связь]\n\nПравила:\n- До 500 символов.\n- Без просьбы о работе в первом сообщении незнакомому человеку.\n- Если прошу рекомендацию: укажи вакансию, почему я подхожу (1 кейс с цифрой), и предложи отправить резюме.\n- 2 варианта: короче и теплее.\n```\n\n> **Совет. Сохраняйте все контакты с самого начала.** Даже если сейчас человек не может помочь с работой, он может ответить на вопросы или порекомендовать вас позже.\n\n**Хороший результат.** У каждого контакта есть следующий шаг и дата.\n\n---\n\n## Финал. Трекер откликов\n\n**Зачем.** Нужно вести статистику откликов: кому-то написать и напомнить о себе, где-то проверить почту, прочитать письма. Это тоже можно автоматизировать с ИИ. Главное — продумать систему так, чтобы она работала стабильно и предсказуемо.\n\n### Скилл «Трекер откликов»\n\n```\nСохрани для меня постоянную инструкцию «Трекер откликов», чтобы я запускал(а) её фразой «статус откликов».\nЕсли ты Claude Code или другой ИИ с доступом к файлам, создай скилл. Если ты чат, оформи текст ниже как инструкцию для проекта и подскажи, куда её вставить.\n\nТекст инструкции:\n---\nТрекер откликов\nВеди таблицу «трекер_откликов»:\nдата отклика | компания | должность | страна | совпадение % | где откликнулся(-ась) | версия резюме | контакт в компании | статус | дата следующего шага | что сделать\n\nСтатусы: готов к отклику → отправлен → ответ HR → собеседование (этап) → оффер / отказ / нет ответа.\n\nКогда я пишу «откликнулся(-ась) в [компания]», «ответили из [компания]» или «отказ от [компания]», обновляй строку сам.\n\nКогда я пишу «статус откликов»:\n1. Короткая сводка: сколько отправлено, сколько ответов, сколько собеседований, конверсия отклика в собеседование.\n2. Кому пора напомнить о себе: нет ответа 7–10 дней.\n3. Где проверить почту или ответить на письмо.\n4. Какие собеседования впереди и что к ним подготовить (по шагу 9).\n5. Вывод: если конверсия низкая, что поменять в отборе вакансий, резюме или письмах.\n\nЕсли у тебя есть доступ к почте, предложи проверять ответы работодателей там, но ничего не отправляй без моего «да».\n---\n```\n\n**Запуск.** Пишите «статус откликов» раз в неделю.\n\n**Хороший результат.** Раз в неделю видно, что работает, что нет и кому написать.\n\nМы прошли путь от идеи до отклика и нетворкинга. Это сложно, но возможно. Удачи на рынке труда!\n";
+const GUIDE_NAME = "Гайд_международный_рынок_v1.0.md";
+(function(){
+  const toast = document.getElementById('toast');
+  let t;
+  function show(msg){ toast.textContent = msg; toast.classList.add('show'); clearTimeout(t); t = setTimeout(()=>toast.classList.remove('show'), 1800); }
+
+  async function copyText(text){
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch(e){
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      let ok = false; try { ok = document.execCommand('copy'); } catch(_){}
+      ta.remove(); return ok;
+    }
+  }
+
+  document.addEventListener('click', async (e)=>{
+    const b = e.target.closest('[data-copy]');
+    if (b){
+      const id = b.dataset.copy;
+      const text = id === 'guide' ? GUIDE : document.querySelector('#'+id+' pre').textContent;
+      const ok = await copyText(text);
+      show(ok ? (id === 'guide' ? 'Гайд скопирован. Вставьте его в ИИ' : 'Промпт скопирован') : 'Не получилось. Выделите текст вручную');
+      if (ok && b.classList.contains('copy')){ const s = b.querySelector('span'); const old = s.textContent; b.classList.add('done'); s.textContent = 'Готово'; setTimeout(()=>{ b.classList.remove('done'); s.textContent = old; }, 1600); }
+      return;
+    }
+    const m = e.target.closest('.more');
+    if (m){ const p = m.closest('.prompt'); p.classList.toggle('open'); m.textContent = p.classList.contains('open') ? 'Свернуть' : 'Показать целиком'; }
+  });
+
+  const dl = document.getElementById('dl');
+  if (dl) dl.addEventListener('click', ()=>{
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([GUIDE], {type:'text/markdown;charset=utf-8'}));
+    a.download = GUIDE_NAME; document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  // подсветка текущего шага в навигации
+  const links = [...document.querySelectorAll('.nav a')];
+  const byId = Object.fromEntries(links.map(a=>[a.dataset.sec, a]));
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if (en.isIntersecting){
+        links.forEach(a=>a.classList.remove('on'));
+        const a = byId[en.target.id]; if (!a) return;
+        a.classList.add('on');
+        const nav = a.parentElement;
+        nav.scrollTo({left: a.offsetLeft - nav.clientWidth/2 + a.clientWidth/2, behavior:'smooth'});
+      }
+    });
+  }, {rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('section.card').forEach(s=>io.observe(s));
+})();
+</script>
+</body>
+</html>
